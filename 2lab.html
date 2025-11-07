@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Циклическая смена изображений</title>
+    <style>
+        .image-cycle {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            margin: 50px auto;
+            cursor: pointer;
+        }
+        .image-cycle img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .image-cycle img.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+<div class="image-cycle" id="imageCycle">
+    <img src="/morning.png"   alt="Утро">
+    <img src="/day.png"       alt="День">
+    <img src="/evening.png"   alt="Вечер">
+    <img src="/night.png"     alt="Ночь">
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded',
+        () => {
+            const container = document.getElementById('imageCycle');
+            const images = Array.from(container.querySelectorAll('img'));
+            let currentIndex = 0;
+
+            if (images.length === 0) return;
+
+            images[currentIndex].classList.add('active');
+
+            container.addEventListener('click', () => {
+                images[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % images.length;
+                images[currentIndex].classList.add('active');
+            });
+            container.addEventListener('contextmenu', () => {
+                event.preventDefault();
+                images[currentIndex].classList.remove('active');
+                if(currentIndex === 0) {
+                    currentIndex = images.length - 1;
+                }
+                else {
+                    currentIndex = (currentIndex - 1) % images.length;
+                }
+                images[currentIndex].classList.add('active');
+            });
+        });
+</script>
+</body>
+</html>

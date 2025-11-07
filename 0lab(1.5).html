@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск позиций значения в массиве</title>
+</head>
+<body>
+<div class="container">
+    <h1>Поиск позиций значения в массиве</h1>
+
+    <div class="input-group">
+        <label for="arrayInput">Введите массив (через запятую):</label>
+        <input type="text" id="arrayInput" placeholder="Например: 1, 2, 0, 3, 0, 4" value="1, 2, 0, 3, 0, 4">
+    </div>
+
+    <div class="input-group">
+        <label for="valueInput">Введите значение для поиска:</label>
+        <input type="text" id="valueInput" placeholder="Например: 0" value="0">
+    </div>
+
+    <button onclick="findPositions()">Найти позиции</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function indexOfAll(arr, value) {
+        // Создаем массив пар [индекс, значение]
+        const indexedArray = arr.map((item, index) => [index, item]);
+
+        // Фильтруем пары, где значение совпадает с искомым
+        const filteredPairs = indexedArray.filter(pair => pair[1] === value);
+
+        // Извлекаем только индексы
+        const indices = filteredPairs.map(pair => pair[0]);
+
+        return indices;
+    }
+
+    function findPositions() {
+        const arrayInput = document.getElementById('arrayInput').value.trim();
+        const valueInput = document.getElementById('valueInput').value.trim();
+        const resultDiv = document.getElementById('result');
+
+        // Проверка пустого ввода
+        if (!arrayInput) {
+            showResult('Пожалуйста, введите массив.', 'error');
+            return;
+        }
+
+        try {
+            // Парсим массив
+            let arr;
+            if (arrayInput === '') {
+                arr = [];
+            } else {
+                // Разделяем по запятой и преобразуем элементы
+                arr = arrayInput.split(',').map(item => {
+                    const trimmed = item.trim();
+                    // Пытаемся преобразовать в число, если это возможно
+                    if (trimmed === '') return '';
+                    const num = Number(trimmed);
+                    return isNaN(num) ? trimmed : num;
+                });
+            }
+
+            // Определяем искомое значение
+            let searchValue;
+            if (valueInput === '') {
+                searchValue = '';
+            } else {
+                const num = Number(valueInput);
+                searchValue = isNaN(num) ? valueInput : num;
+            }
+
+            // Находим позиции
+            const positions = indexOfAll(arr, searchValue);
+
+            // Формируем результат
+            if (positions.length === 0) {
+                showResult(`Значение <code>${JSON.stringify(searchValue)}</code> не найдено в массиве <code>[${arr.join(', ')}]</code>.`, 'info');
+            } else {
+                showResult(
+                    `Значение <code>${JSON.stringify(searchValue)}</code> найдено на позициях: <code>[${positions.join(', ')}]</code><br>` +
+                    `в массиве: <code>[${arr.join(', ')}]</code>`,
+                    'success'
+                );
+            }
+
+        } catch (error) {
+            showResult('Ошибка при обработке ввода: ' + error.message, 'error');
+        }
+    }
+
+    function showResult(message, type) {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = message;
+        resultDiv.className = type;
+        resultDiv.style.display = 'block';
+    }
+
+    // Поддержка нажатия Enter
+    document.getElementById('arrayInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') findPositions();
+    });
+
+    document.getElementById('valueInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') findPositions();
+    });
+
+    // Инициализация при загрузке
+    window.onload = function() {
+        findPositions(); // Показываем результат для примера
+    };
+</script>
+</body>
+</html>

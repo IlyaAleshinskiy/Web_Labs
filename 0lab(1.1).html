@@ -1,0 +1,49 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container" id="container">
+            <h2>Введите ваше имя и фамилию</h2>
+            <form id="userForm">
+                <label for="name"></label><input class="name" type="text" placeholder="Имя" id="name" required>
+                <label for="surname"></label><input class="surname" type="text" placeholder="Фамилия" id="surname" required>
+                <button class="button" type="submit">Подтвердить</button>
+            </form>
+        </div>
+        <div id="hello"></div>
+        <script>
+            function isOnlyText(str) {
+                const textRegex = /^[a-zA-Zа-яА-Я\s\-]+$/;
+                return textRegex.test(str.trim()) && str.trim() !== '';
+            }
+            document.getElementById('userForm').addEventListener('submit',
+                async (event) => {
+                    event.preventDefault();
+
+                    const nameInput = document.getElementById('name');
+                    const surnameInput = document.getElementById('surname');
+                    const userName = nameInput.value.trim();
+                    const userSurname = surnameInput.value.trim();
+
+                    if (!isOnlyText(userName)) {
+                        nameInput.classList.add('input-error');
+                        alert("Имя должно содержать только буквы, пробелы или дефисы.");
+                        nameInput.focus();
+                        return;
+                    }
+
+                    if (!isOnlyText(userSurname)) {
+                        surnameInput.classList.add('input-error');
+                        alert("Фамилия должна содержать только буквы, пробелы или дефисы.");
+                        surnameInput.focus();
+                        return;
+                    }
+                    document.getElementById('hello').innerHTML = `<h3>Здравствуйте, ${userName} ${userSurname}!</h3>`;
+                });
+        </script>
+    </body>
+    </html>

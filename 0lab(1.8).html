@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Операции над множествами</title>
+</head>
+<body>
+<h1>Операции над множествами</h1>
+<p class="subtitle">Объединение, пересечение и разность без изменения исходных множеств</p>
+
+<div class="container">
+    <div class="sets-input">
+        <div class="set-input">
+            <div class="input-group">
+                <label for="set1Input">Множество A:</label>
+                <input type="text" id="set1Input" placeholder="1, 2, 3, a, b" value="1, 2, 3, 4">
+            </div>
+        </div>
+        <div class="set-input">
+            <div class="input-group">
+                <label for="set2Input">Множество B:</label>
+                <input type="text" id="set2Input" placeholder="3, 4, 5, c, d" value="3, 4, 5, 6">
+            </div>
+        </div>
+    </div>
+
+    <div class="operations">
+        <button onclick="performOperations()">Выполнить все операции</button>
+    </div>
+
+    <div class="example">
+        <strong>Математические определения:</strong><br>
+        • <span class="math">A ∪ B</span> (объединение) = все элементы, которые есть в A или B<br>
+        • <span class="math">A ∩ B</span> (пересечение) = элементы, которые есть и в A, и в B<br>
+        • <span class="math">A \ B</span> (разность) = элементы, которые есть в A, но отсутствуют в B
+    </div>
+
+    <div class="result-section" id="resultsSection" style="display: none;">
+        <div class="result-item">
+            <div class="result-title">Объединение A ∪ B</div>
+            <div class="result-value" id="unionResult"></div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">Пересечение A ∩ B</div>
+            <div class="result-value" id="intersectionResult"></div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-title">Разность A \ B</div>
+            <div class="result-value" id="differenceResult"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function union(set1, set2) {
+        // Создаем новое множество на основе первого
+        const result = new Set(set1);
+        // Добавляем все элементы из второго множества
+        for (const item of set2) {
+            result.add(item);
+        }
+        return result;
+    }
+    function intersection(set1, set2) {
+        const result = new Set();
+        // Проходим по меньшему множеству для оптимизации
+        const [smaller, larger] = set1.size <= set2.size ? [set1, set2] : [set2, set1];
+
+        for (const item of smaller) {
+            if (larger.has(item)) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+
+    function difference(set1, set2) {
+        const result = new Set();
+        for (const item of set1) {
+            if (!set2.has(item)) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+
+    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+
+
+    //Преобразует строку в множество
+    function stringToSet(str) {
+        if (!str.trim()) return new Set();
+
+        return new Set(str.split(',').map(item => {
+            const trimmed = item.trim();
+            // Пытаемся преобразовать в число, если возможно
+            const num = Number(trimmed);
+            return isNaN(num) ? trimmed : num;
+        }));
+    }
+
+
+    //Преобразует множество в читаемую строку
+    function setToString(set) {
+        if (set.size === 0) return '∅ (пустое множество)';
+        const items = Array.from(set).map(item =>
+            typeof item === 'string' ? `"${item}"` : String(item)
+        );
+        return `{ ${items.join(', ')} }`;
+    }
+
+     //Форматирует результат для отображения
+    function formatResult(set1, set2, operationResult, operationName) {
+        return `${operationName}<br>` +
+            `A = ${setToString(set1)}<br>` +
+            `B = ${setToString(set2)}<br>` +
+            `Результат = ${setToString(operationResult)}`;
+    }
+
+    // ========== ОСНОВНАЯ ФУНКЦИЯ ДЕМОНСТРАЦИИ ==========
+
+    function performOperations() {
+        try {
+            const set1Str = document.getElementById('set1Input').value;
+            const set2Str = document.getElementById('set2Input').value;
+
+            const set1 = stringToSet(set1Str);
+            const set2 = stringToSet(set2Str);
+
+            // Выполняем операции (исходные множества не изменяются!)
+            const unionResult = union(set1, set2);
+            const intersectionResult = intersection(set1, set2);
+            const differenceResult = difference(set1, set2);
+
+            // Отображаем результаты
+            document.getElementById('unionResult').innerHTML =
+                `A = ${setToString(set1)}<br>` +
+                `B = ${setToString(set2)}<br>` +
+                `A ∪ B = ${setToString(unionResult)}`;
+
+            document.getElementById('intersectionResult').innerHTML =
+                `A = ${setToString(set1)}<br>` +
+                `B = ${setToString(set2)}<br>` +
+                `A ∩ B = ${setToString(intersectionResult)}`;
+
+            document.getElementById('differenceResult').innerHTML =
+                `A = ${setToString(set1)}<br>` +
+                `B = ${setToString(set2)}<br>` +
+                `A \\ B = ${setToString(differenceResult)}`;
+
+            // Показываем секцию результатов
+            document.getElementById('resultsSection').style.display = 'block';
+
+        } catch (error) {
+            alert('Ошибка: ' + error.message);
+        }
+    }
+
+    // Поддержка нажатия Enter
+    document.getElementById('set1Input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') performOperations();
+    });
+
+    document.getElementById('set2Input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') performOperations();
+    });
+
+    // Инициализация при загрузке
+    window.onload = function() {
+        performOperations();
+    };
+</script>
+</body>
+</html>

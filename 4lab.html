@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body{
+            justify-content: center;
+            align-content: center;
+            display: flex;
+        }
+        .calendar{
+            width: 200px;
+            height: 240px;
+            border: 2px solid black;
+            display: flex;
+            border-radius: 12px;
+            background-color: #e6e1e1;
+            flex-direction: column
+        }
+        .calendar-head{
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            background-color: #104471;
+            height: 50px;
+            border-radius: 10px 10px 0 0;
+        }
+        .calendar-head h1{
+            margin: 0;
+            color: white;
+            font-size: 18px;
+        }
+        .calendar-body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 10px;
+            gap: 12px;
+            flex: 1;
+        }
+        .calendar-number{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            background: #e6f0fa;
+            border-radius: 12px;
+            border: 2px solid #a0c8e8;
+        }
+        .calendar-date {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+        .calendar-tips{
+            padding: 10px 14px;
+            background-color: #f8fafc;
+            border-top: 1px solid #edf2f7;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            border: 1px solid black;
+        }
+        .calendar-tips h2{
+            margin: 0;
+            font-size: 12px;
+            color: #4a5568;
+        }
+        .calendar:hover {
+            transform: scale(1.02);
+        }
+        /* Анимация отрыва */
+        @keyframes tearOff {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+        .tearing {
+            animation: tearOff 0.6s forwards ease-in;
+        }
+        /*Cледующая страница*/
+        .next-page{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #d0d0d0;
+            border-radius: 12px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .next-page.show{
+            opacity: 1;
+            pointer-events: auto;
+            transition: opacity 0.3s ease-in-out 0.6s;
+        }
+    </style>
+</head>
+<body>
+<div class="calendar" id="calendar">
+    <div class="current-page">
+        <div class="calendar-head"><h1>Календарь</h1></div>
+        <div class="calendar-body">
+            <div class="calendar-number" id="day"></div>
+            <div class="calendar-date">
+                <h2 id="month"></h2>
+                <h2 id="weekday"></h2>
+            </div>
+        </div>
+        <div class="calendar-tips">
+            <h2 id="tip"></h2>
+        </div>
+    </div>
+
+    <div class="next-page" id="nextPage">
+        <div class="calendar-head"><h1>Календарь</h1></div>
+        <div class="calendar-body">
+            <div class="calendar-number" id="nextDay"></div>
+            <div class="calendar-date">
+                <h2 id="nextMonth"></h2>
+                <h2 id="nextWeekday"></h2>
+            </div>
+        </div>
+        <div class="calendar-tips">
+            <h2 id="nextTip"></h2>
+        </div>
+    </div>
+</div>
+
+<script>
+    const tips = [
+        "Жи-ши пиши от души.",
+        "Делай, как надо. Как не надо, не делай.",
+        "Сила – не в бабках. Ведь бабки – уже старые.",
+        "В жизни всегда есть две дороги: одна — первая, а другая — вторая.",
+        "Никогда не сдавайтесь, идите к своей цели! А если будет сложно – сдавайтесь.",
+        "В Риме был, а папы не видал.",
+        "Кто рано встаёт — тому весь день спать хочется."
+    ];
+    const months = ["Января","Февраля","Марта","Апреля","Мая","Июня","Июля","Августа","Сентября","Октября","Ноября","Декабря"];
+    const weekdays = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+
+    let currentDate = new Date();
+
+    // Обновление текущей страницы
+    function updateCurrent() {
+        document.getElementById('day').textContent = currentDate.getDate();
+        document.getElementById('month').textContent = months[currentDate.getMonth()];
+        document.getElementById('weekday').textContent = `(${weekdays[currentDate.getDay()]})`;
+        document.getElementById('tip').textContent = tips[Math.floor(Math.random() * tips.length)];
+    }
+
+    // Обновление следующей страницы
+    function updateNext() {
+        const next = new Date(currentDate);
+        next.setDate(next.getDate() + 1);
+        document.getElementById('nextDay').textContent = next.getDate();
+        document.getElementById('nextMonth').textContent = months[next.getMonth()];
+        document.getElementById('nextWeekday').textContent = `(${weekdays[next.getDay()]})`;
+        document.getElementById('nextTip').textContent = tips[Math.floor(Math.random() * tips.length)];
+    }
+
+    // Переключение даты
+    function advanceDate() {
+        document.querySelector('.current-page').classList.add('tearing');
+        setTimeout(() => {
+            currentDate.setDate(currentDate.getDate() + 1);
+            // Копируем данные из next → current
+            document.getElementById('day').textContent = document.getElementById('nextDay').textContent;
+            document.getElementById('month').textContent = document.getElementById('nextMonth').textContent;
+            document.getElementById('weekday').textContent = document.getElementById('nextWeekday').textContent;
+            document.getElementById('tip').textContent = document.getElementById('nextTip').textContent;
+            document.querySelector('.current-page').classList.remove('tearing');
+            updateNext(); // готовим новую next-страницу
+        }, 600);
+    }
+
+    // === ИНИЦИАЛИЗАЦИЯ ===
+    updateCurrent(); // заполняем текущую дату
+    updateNext();    // заполняем следующую
+
+    document.getElementById('calendar').addEventListener('click', advanceDate);
+</script>
+</body>
+</html>

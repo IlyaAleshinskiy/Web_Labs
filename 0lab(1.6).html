@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вычисление размаха массива</title>
+</head>
+<body>
+<div class="container">
+  <h1>Вычисление размаха массива</h1>
+  <p style="text-align: center; color: #666; margin-bottom: 20px;">
+    Размах = максимальное значение – минимальное значение
+  </p>
+
+  <div class="input-group">
+    <label for="arrayInput">Введите массив чисел (через запятую):</label>
+    <input type="text" id="arrayInput" placeholder="Например: 5, 2, 8, 1, 9, 3" value="5, 2, 8, 1, 9, 3">
+  </div>
+
+  <button onclick="calculateRange()">Вычислить размах</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  function calculateRangeWithReduce(arr) {
+    if (arr.length === 0) {
+      throw new Error('Массив пуст');
+    }
+
+    if (arr.length === 1) {
+      return 0; // Размах одного элемента равен 0
+    }
+
+    // Используем reduce для одновременного нахождения min и max
+    const { min, max } = arr.reduce(
+            (acc, current) => {
+              return {
+                min: current < acc.min ? current : acc.min,
+                max: current > acc.max ? current : acc.max
+              };
+            },
+            { min: arr[0], max: arr[0] } // начальное значение
+    );
+
+    return max - min;
+  }
+
+  function calculateRange() {
+    const arrayInput = document.getElementById('arrayInput').value.trim();
+    const resultDiv = document.getElementById('result');
+
+    if (!arrayInput) {
+      showResult('Пожалуйста, введите массив чисел.', 'error');
+      return;
+    }
+
+    try {
+      // Парсим массив чисел
+      const arr = arrayInput.split(',')
+              .map(item => {
+                const trimmed = item.trim();
+                if (trimmed === '') throw new Error('Пустой элемент в массиве');
+                const num = Number(trimmed);
+                if (isNaN(num)) throw new Error(`"${trimmed}" не является числом`);
+                return num;
+              });
+
+      if (arr.length === 0) {
+        throw new Error('Массив пуст');
+      }
+
+      const range = calculateRangeWithReduce(arr);
+      const min = Math.min(...arr);
+      const max = Math.max(...arr);
+
+      showResult(
+              `Массив: <code>[${arr.join(', ')}]</code><br>` +
+              `Минимальное значение: <code>${min}</code><br>` +
+              `Максимальное значение: <code>${max}</code><br>` +
+              `Размах: <code>${max} - ${min} = ${range}</code>`,
+              'success'
+      );
+
+    } catch (error) {
+      showResult('Ошибка: ' + error.message, 'error');
+    }
+  }
+
+  function showResult(message, type) {
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML = message;
+    resultDiv.className = type;
+    resultDiv.style.display = 'block';
+  }
+
+  // Поддержка нажатия Enter
+  document.getElementById('arrayInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') calculateRange();
+  });
+
+  // Инициализация при загрузке
+  window.onload = function() {
+    calculateRange(); // Показываем результат для примера
+  };
+</script>
+</body>
+</html>

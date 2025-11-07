@@ -1,0 +1,72 @@
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; /* Важно: чтобы центрирование работало по высоте */
+    background: linear-gradient(45deg, rgb(98, 193, 221), rgb(50, 48, 174));
+}
+.container{
+    background-color: white;
+    border-radius: 24px;
+    border-width: 4px;
+    border-style: solid;
+    border-color: black;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Центрируем текст внутри */
+}
+.container h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+}
+#userForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Расстояние между полями и кнопкой */
+    align-items: center; /* Центрируем элементы формы по горизонтали */
+}
+input{
+    font-weight: bold;
+    height: 24px;
+    width: 100%;
+}
+.button {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.button:hover {
+    background-color: #2980b9;
+}
+#hello{
+    background-color: white;
+    border-radius: 24px;
+    border-width: 4px;
+    border-style: solid;
+    border-color: black;
+    display: flex;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+.input-error {
+    border: 2px solid #e74c3c !important;
+    background-color: #fdf2f2;
+}
+/*------------------------------*/
+.container-country{
+    display: flex;
+    flex-direction: column;
+    border: solid 4px black;
+    border-radius: 24px;
+}

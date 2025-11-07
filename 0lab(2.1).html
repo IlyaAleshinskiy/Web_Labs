@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сопоставление городов и стран</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .city-item {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Сопоставьте город со страной</h2>
+    <p>Для каждого города выберите, в какой стране он находится:</p>
+
+    <!-- Форма с выпадающими списками -->
+    <form id="cityForm">
+        <div class="city-item">
+            <label for="country1">Барселона</label>
+            <select id="country1" name="country1">
+                <option value="">— Выберите страну —</option>
+                <option value="Россия">Россия</option>
+                <option value="Франция">Франция</option>
+                <option value="Испания">Испания</option>
+                <option value="Италия">Италия</option>
+                <option value="Швейцария">Швейцария</option>
+            </select>
+        </div>
+
+        <div class="city-item">
+            <label for="country2">Самара</label>
+            <select id="country2" name="country2">
+                <option value="">— Выберите страну —</option>
+                <option value="Россия">Россия</option>
+                <option value="Франция">Франция</option>
+                <option value="Испания">Испания</option>
+                <option value="Италия">Италия</option>
+                <option value="Швейцария">Швейцария</option>
+            </select>
+        </div>
+
+        <div class="city-item">
+            <label for="country3">Милан</label>
+            <select id="country3" name="country3">
+                <option value="">— Выберите страну —</option>
+                <option value="Россия">Россия</option>
+                <option value="Франция">Франция</option>
+                <option value="Испания">Испания</option>
+                <option value="Италия">Италия</option>
+                <option value="Швейцария">Швейцария</option>
+            </select>
+        </div>
+
+        <div class="city-item">
+            <label for="country4">Женева</label>
+            <select id="country4" name="country4">
+                <option value="">— Выберите страну —</option>
+                <option value="Россия">Россия</option>
+                <option value="Франция">Франция</option>
+                <option value="Испания">Испания</option>
+                <option value="Италия">Италия</option>
+                <option value="Швейцария">Швейцария</option>
+            </select>
+        </div>
+
+        <div class="city-item">
+            <label for="country5">Прованс</label>
+            <select id="country5" name="country5">
+                <option value="">— Выберите страну —</option>
+                <option value="Россия">Россия</option>
+                <option value="Франция">Франция</option>
+                <option value="Испания">Испания</option>
+                <option value="Италия">Италия</option>
+                <option value="Швейцария">Швейцария</option>
+            </select>
+        </div>
+
+        <button type="submit">Проверить ответы</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // Правильные ответы: город → страна
+    const correctAnswers = {
+        country1: "Испания",   // Барселона
+        country2: "Россия",    // Самара
+        country3: "Италия",    // Милан
+        country4: "Швейцария", // Женева
+        country5: "Франция"    // Прованс
+    };
+
+    document.getElementById('cityForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        let score = 0;
+        let total = Object.keys(correctAnswers).length;
+        let feedback = '';
+
+        for (let key in correctAnswers) {
+            const userAnswer = document.getElementById(key).value;
+            const correct = correctAnswers[key];
+
+            if (userAnswer === correct) {
+                score++;
+                feedback += `<p>✅ ${getCityName(key)} — верно!</p>`;
+            } else {
+                feedback += `<p>❌ ${getCityName(key)} — правильно: ${correct}</p>`;
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `
+            <h3>Ваш результат: ${score} из ${total}</h3>
+            ${feedback}
+        `;
+        resultDiv.className = score === total ? 'correct' : 'incorrect';
+    });
+
+    function getCityName(fieldId) {
+        const labels = {
+            country1: "Барселона",
+            country2: "Самара",
+            country3: "Милан",
+            country4: "Женева",
+            country5: "Прованс"
+        };
+        return labels[fieldId] || fieldId;
+    }
+</script>
+
+</body>
+</html>

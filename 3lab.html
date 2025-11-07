@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менюшка</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200vh;
+            background: #f8f9fa;
+            margin: 0;
+        }
+
+        .menu {
+            width: 200px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(to right, #6a5af9, #8a6de9);
+            padding: 14px 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        header h1 {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .menu-body {
+            display: flex;
+            flex-direction: row;
+            padding: 12px;
+            gap: 12px;
+        }
+        .menu-parts {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+        .menu-parts p{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100px;
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            margin: 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .menu-parts p.highlight {
+            background: #eef2ff;
+            border-color: #6a5af9;
+            color: #6a5af9;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(106, 90, 249, 0.2);
+        }
+        .menu-arrows{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+        .arrow{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 32px;
+            height: 32px;
+            background: #f0f2ff;
+            color: #6a5af9;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .arrow:hover{
+            background: #6a5af9;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="menu">
+    <header>
+        <h1>Менюшка</h1>
+    </header>
+    <div class="menu-body">
+        <div class="menu-parts">
+            <p class="highlight" data-href="https://example.com/page1">Пункт 1</p>
+            <p data-href="https://example.com/page2">Пункт 2</p>
+            <p data-href="https://example.com/page3">Пункт 3</p>
+            <p data-href="https://example.com/page4">Пункт 4</p>
+            <p data-href="https://example.com/page5">Пункт 5</p>
+        </div>
+        <div class="menu-arrows">
+            <span class="arrow" id="up">↑</span>
+            <span class="arrow" id="down">↓</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const items = document.querySelectorAll('.menu-parts p');
+    let currentIndex = 0;
+    let intervalId = null;
+
+    function highlight(index) {
+        items.forEach(item => item.classList.remove('highlight'));
+        items[index].classList.add('highlight');
+        currentIndex = index;
+    }
+
+    function startAutoScroll(direction) {
+        if (intervalId) return;
+
+        intervalId = setInterval(() => {
+            if (direction === 'up') {
+                currentIndex = (currentIndex === 0) ? items.length - 1 : currentIndex - 1;
+            } else {
+                currentIndex = (currentIndex + 1) % items.length;
+            }
+            highlight(currentIndex);
+        }, 1000);
+    }
+
+    function stopAutoScroll() {
+        if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+        }
+    }
+
+    function goToCurrentLink() {
+        stopAutoScroll(); // На всякий случай останавливаем
+        const href = items[currentIndex].dataset.href;
+        if (href) {
+            window.location.href = href;
+        }
+    }
+
+    // Настройка стрелок
+    document.getElementById('up').addEventListener('mouseenter', () => startAutoScroll('up'));
+    document.getElementById('down').addEventListener('mouseenter', () => startAutoScroll('down'));
+
+    document.getElementById('up').addEventListener('mouseleave', stopAutoScroll);
+    document.getElementById('down').addEventListener('mouseleave', stopAutoScroll);
+
+    document.getElementById('up').addEventListener('click', goToCurrentLink);
+    document.getElementById('down').addEventListener('click', goToCurrentLink);
+</script>
+</body>
+</html>

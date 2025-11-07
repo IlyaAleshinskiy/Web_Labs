@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Методы для Set</title>
+</head>
+<body>
+<h2>Методы map, filter, forEach для Set</h2>
+
+<h3>forEach</h3>
+<button onclick="testForEach()">Показать пример</button>
+<pre id="res1"></pre>
+
+<h3>map</h3>
+<button onclick="testMap()">Показать пример</button>
+<pre id="res2"></pre>
+
+<h3>filter</h3>
+<button onclick="testFilter()">Показать пример</button>
+<pre id="res3"></pre>
+
+<script>
+    // Реализация методов для Set
+
+    function setForEach(set, fn) {
+        for (let item of set) fn(item);
+    }
+
+    function setMap(set, fn) {
+        const newSet = new Set();
+        for (let item of set) newSet.add(fn(item));
+        return newSet;
+    }
+
+    function setFilter(set, fn) {
+        const newSet = new Set();
+        for (let item of set) {
+            if (fn(item)) newSet.add(item);
+        }
+        return newSet;
+    }
+
+    // Примеры
+
+    function testForEach() {
+        const s = new Set([10, 20, 30]);
+        let log = '';
+        setForEach(s, x => { log += `Элемент: ${x}\n`; });
+        document.getElementById('res1').textContent = log;
+    }
+
+    function testMap() {
+        const s = new Set([1, 2, 3]);
+        const doubled = setMap(s, x => x * 2);
+        document.getElementById('res2').textContent =
+            `Было: ${JSON.stringify([...s])}\nСтало: ${JSON.stringify([...doubled])}`;
+    }
+
+    function testFilter() {
+        const s = new Set([1, 2, 3, 4, 5]);
+        const evens = setFilter(s, x => x % 2 === 0);
+        document.getElementById('res3').textContent =
+            `Было: ${JSON.stringify([...s])}\nЧётные: ${JSON.stringify([...evens])}`;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Работа со строками</title>
+</head>
+<body>
+<div id="output"></div>
+
+<script>
+    // Присваиваем переменной test заданную строку
+    const test = "Это строка, которая формируется средствами JavaScript";
+
+    // Получаем подстроки по индексам
+    const substring1 = test.substring(12, 18); // от 12 включительно до 18 невключительно
+    const substring2 = test.substring(42, 46);
+
+    // Находим индексы вхождений
+    const firstA = test.indexOf('а');
+    const lastA = test.lastIndexOf('а');
+    const firstMi = test.indexOf('ми');
+    const firstSt = test.indexOf('ст');
+
+    // Формируем строки для вывода
+    let output = '';
+
+    output += `Подстрока с индексами 12–18: «${substring1}»<br>`;
+    output += `Подстрока с индексами 42–46: «${substring2}»<br>`;
+    output += `Первое вхождение буквы «а» в данную строку начинается с индекса ${firstA}<br>`;
+    output += `Последнее вхождение буквы «а» в данную строку начинается с индекса ${lastA}<br>`;
+    output += `Первое вхождение сочетания букв «ми» в данную строку начинается с индекса ${firstMi}<br>`;
+    output += `Первое вхождение букв «ст» в данную строку начинается с индекса ${firstSt}<br>`;
+
+    // Выводим результат на страницу
+    document.getElementById('output').innerHTML = output;
+</script>
+</body>
+</html>

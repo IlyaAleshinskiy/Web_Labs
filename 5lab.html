@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .text{
+            border: 2px solid black;
+            padding: 10px;
+        }
+        .text p{
+            font-size: 14px;
+        }
+        button{
+            border-radius: 100%;
+            width: 300px;
+            height: 300px;
+            background-color: red;
+            opacity: 0.2;
+            box-shadow: -10px -10px 20px gray;
+            position: absolute;
+            top: 100px; left: 100px;
+        }
+        button p{
+            align-content: center;
+            color: white;
+            font-size: 3.0rem;
+            font-weight: bold;
+            font-family: serif;/*Засечки*/
+            text-shadow:
+                    1px 1px 2px rgba(128, 128, 128, 0.7),   /* ближе — серая */
+                    2px 2px 6px rgba(255, 255, 255, 0.8);   /* дальше — белая */
+        }
+        button:hover {
+            background: radial-gradient(
+                    circle,
+                    red 30%,
+                    white 30%, white 40%,
+                    red 40%, red 50%,
+                    white 50%, white 60%,
+                    red 60%
+            );
+            opacity: 0.7;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="text">
+        <p>Купила мать слив и хотела их дать детям после обеда. Они лежали на тарелке. Ваня никогда не ел слив и всё нюхал их. Очень хотелось съесть. Когда никого не было в горнице, он не удержался, схватил одну сливу и съел. Перед обедом мать сочла сливы и видит, одной нет. Она сказала отцу.
+
+            За обедом отец и говорит: «А что, дети, не съел ли кто - нибудь одну сливу?»
+
+            Все сказали: «Нет». Ваня покраснел как рак и сказал тоже: «Нет, я не ел».
+
+            Тогда отец сказал: «Что съел кто – нибудь из вас, это нехорошо; но не в том беда. Беда в том, что в сливах есть косточки, и если кто не умеет их есть и проглотит косточку, то через день умрёт. Я этого боюсь».
+
+            Ваня побледнел и сказал: «Нет, я косточку бросил за окошко». И все засмеялись, а Ваня заплакал.</p>
+    </div>
+    <button id = "jQuery">
+        <p>Кнопочка</p>
+    </button>
+    <script>
+        $(document).ready(function() {
+            $('#jQuery').on('click', function() {
+                $('.text').css({
+                    'column-count': 3,
+                    'column-gap': '30px',
+                    'column-rule': '3px dotted red'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
